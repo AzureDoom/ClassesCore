@@ -82,15 +82,59 @@ Each field is explained inline.
     "allowedWeapons": [
       "Weapon_Sword_Adamantite", // Weapon ID the class is allowed to use.
       "Weapon_Sword_Crude", // Additional allowed weapon ID.
-      "Weapon_Sword_*" // Supports Wildcard usage.
+      "Weapon_Sword_*" // Supports wildcard usage.
     ],
     "allowedArmor": [
       "Armor_Adamantite_Chest", // Chest armor piece allowed for this class.
       "Armor_Adamantite_Legs", // Leg armor piece allowed for this class.
       "Armor_Adamantite_Head", // Head armor piece allowed for this class.
       "Armor_Adamantite_Hands", // Hand armor piece allowed for this class.
-      "Armor_Adamantite_*", // Supports Wildcard usage.
+      "Armor_Adamantite_*" // Supports wildcard usage.
     ]
-  }
+  },
+
+  // IMPORTANT:
+  // - Equipment rules only apply when Enable_Class_Item_Restrictions is enabled.
+  // - An empty allowedWeapons list allows the class to use any weapon.
+  // - An empty allowedArmor list allows the class to use any armor.
+  // - Weapon perks function independently of equipment restrictions.
+
+  "weaponPerks": [
+    {
+      "id": "sword_mastery", // Unique identifier for this perk.
+      "type": "damage_multiplier", // Increases outgoing damage.
+      "weapons": ["Weapon_Sword_*"], // Supports item IDs, wildcards, and TagCore tags.
+      "minLevel": 1, // Minimum player level required.
+      "value": 1.15 // 15% additional damage.
+    },
+    {
+      "id": "poison_strike",
+      "type": "target_effect", // Applies an EntityEffect to the target.
+      "weapons": ["Weapon_Sword_*"],
+      "minLevel": 10,
+      "damageCauses": ["Physical"], // Qualifying damage causes.
+      "effectId": "Poison", // EntityEffect asset identifier.
+      "chance": 0.25, // 25% activation chance.
+      "cooldownSeconds": 12 // Seconds between successful activations.
+    },
+    {
+      "id": "impervious",
+      "type": "damage_reduction", // Reduces incoming damage.
+      "weapons": ["Weapon_Sword_*"],
+      "minLevel": 20,
+      "value": 0.75, // 75% damage reduction.
+      "cooldownSeconds": 25
+    },
+    {
+      "id": "battle_focus",
+      "type": "self_effect", // Applies an EntityEffect to the attacker.
+      "weapons": ["Weapon_Sword_*"],
+      "minLevel": 30,
+      "damageCauses": ["Physical"],
+      "effectId": "BattleFocus",
+      "chance": 0.15,
+      "cooldownSeconds": 30
+    }
+  ]
 }
 ```
