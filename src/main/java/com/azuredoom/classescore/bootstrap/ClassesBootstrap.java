@@ -200,8 +200,11 @@ public final class ClassesBootstrap {
                     }
                     var definition = new WeaponPerkDefinition(
                         perk.get("id").getAsString(),
-                        WeaponPerkDefinition.Type.valueOf(perk.get("type").getAsString().toUpperCase(java.util.Locale.ROOT)),
-                        patterns, causes,
+                        WeaponPerkDefinition.Type.valueOf(
+                            perk.get("type").getAsString().toUpperCase(java.util.Locale.ROOT)
+                        ),
+                        patterns,
+                        causes,
                         perk.has("minLevel") ? perk.get("minLevel").getAsInt() : 1,
                         perk.has("cooldownSeconds") ? perk.get("cooldownSeconds").getAsInt() : 0,
                         perk.has("chance") ? perk.get("chance").getAsDouble() : 1.0,

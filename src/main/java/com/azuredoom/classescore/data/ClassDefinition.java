@@ -47,7 +47,8 @@ public record ClassDefinition(
         stats = stats == null ? List.of() : List.copyOf(stats);
         passives = passives == null ? List.of() : List.copyOf(passives);
         equipmentRules = equipmentRules == null
-            ? new EquipmentRules(Collections.emptySet(), Collections.emptySet()) : equipmentRules;
+            ? new EquipmentRules(Collections.emptySet(), Collections.emptySet())
+            : equipmentRules;
         weaponPerks = weaponPerks == null ? List.of() : List.copyOf(weaponPerks);
     }
 }

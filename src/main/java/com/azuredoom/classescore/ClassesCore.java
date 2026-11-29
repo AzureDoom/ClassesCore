@@ -173,7 +173,6 @@ public class ClassesCore extends JavaPlugin {
         getEntityStoreRegistry().registerSystem(new ClassDamageSystem());
         getEntityStoreRegistry().registerSystem(new WeaponPerkSystem());
         getEntityStoreRegistry().registerSystem(new WeaponPerkSystem.Effects());
-
     }
 
     public static Config<ClassesCoreConfig> getConfig() {
