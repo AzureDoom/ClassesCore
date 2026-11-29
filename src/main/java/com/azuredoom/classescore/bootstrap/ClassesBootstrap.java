@@ -182,6 +182,39 @@ public final class ClassesBootstrap {
                 }
             }
 
+            var weaponPerks = new ArrayList<WeaponPerkDefinition>();
+            var perkIds = new HashSet<String>();
+            var perksJson = root.getAsJsonArray("weaponPerks");
+            if (perksJson != null) {
+                for (var element : perksJson) {
+                    var perk = element.getAsJsonObject();
+                    var patterns = new HashSet<String>();
+                    for (var pattern : perk.getAsJsonArray("weapons")) {
+                        patterns.add(pattern.getAsString());
+                    }
+                    var causes = new HashSet<String>();
+                    if (perk.has("damageCauses")) {
+                        for (var cause : perk.getAsJsonArray("damageCauses")) {
+                            causes.add(cause.getAsString());
+                        }
+                    }
+                    var definition = new WeaponPerkDefinition(
+                        perk.get("id").getAsString(),
+                        WeaponPerkDefinition.Type.valueOf(perk.get("type").getAsString().toUpperCase(java.util.Locale.ROOT)),
+                        patterns, causes,
+                        perk.has("minLevel") ? perk.get("minLevel").getAsInt() : 1,
+                        perk.has("cooldownSeconds") ? perk.get("cooldownSeconds").getAsInt() : 0,
+                        perk.has("chance") ? perk.get("chance").getAsDouble() : 1.0,
+                        perk.has("value") ? perk.get("value").getAsFloat() : 1.0f,
+                        perk.has("effectId") ? perk.get("effectId").getAsString() : null
+                    );
+                    if (!perkIds.add(definition.id())) {
+                        throw new IllegalArgumentException("Duplicate weapon perk: " + definition.id());
+                    }
+                    weaponPerks.add(definition);
+                }
+            }
+
             var allowedWeapons = new HashSet<String>();
             var allowedArmor = new HashSet<String>();
             var equipmentRulesJson = root.getAsJsonObject("equipmentRules");
@@ -205,7 +238,8 @@ public final class ClassesBootstrap {
                 stats,
                 passives,
                 new EquipmentRules(allowedWeapons, allowedArmor),
-                new AssetSource(sourceKind, sourceName)
+                new AssetSource(sourceKind, sourceName),
+                weaponPerks
             );
         } catch (Exception e) {
             throw new RuntimeException("Failed to load class resource " + sourceName, e);

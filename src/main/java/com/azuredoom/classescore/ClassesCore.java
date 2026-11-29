@@ -25,8 +25,8 @@ import com.azuredoom.classescore.data.ClassRegistry;
 import com.azuredoom.classescore.exceptions.ClassesCoreException;
 import com.azuredoom.classescore.gameplay.services.armor.ArmorBlockClassSystem;
 import com.azuredoom.classescore.gameplay.services.damage.ClassDamageSystem;
+import com.azuredoom.classescore.gameplay.services.damage.WeaponPerkSystem;
 import com.azuredoom.classescore.gameplay.services.items.*;
-import com.azuredoom.classescore.gameplay.services.stats.StatsTickingSystem;
 import com.azuredoom.classescore.service.ClassServiceImpl;
 import com.azuredoom.classescore.util.PlayerClassContextManager;
 
@@ -69,63 +69,65 @@ public class ClassesCore extends JavaPlugin {
 
         this.getCommandRegistry().registerCommand(new ClassSelectionCommand(this));
 
+        this.registerAllSystems();
         if (config.get().isEnableClassItemRestrictions()) {
             itemBlockPacketManager.start();
-            this.registerAllSystems();
-            this.getEventRegistry()
-                .registerGlobal(PlayerReadyEvent.class, (event) -> {
-                    var player = event.getPlayer();
-                    var playerRef = player.getReference();
-                    if (playerRef == null) {
-                        LOGGER.at(Level.WARNING).log("Player reference is null");
-                        return;
-                    }
-                    var playerRefComponent = playerRef.getStore()
-                        .getComponent(playerRef, PlayerRef.getComponentType());
-                    if (playerRefComponent == null) {
-                        LOGGER.at(Level.WARNING).log("Player ref component is null");
-                        return;
-                    }
-                    var playerId = playerRefComponent.getUuid();
+        }
+        this.getEventRegistry()
+            .registerGlobal(PlayerReadyEvent.class, (event) -> {
+                var player = event.getPlayer();
+                var playerRef = player.getReference();
+                if (playerRef == null) {
+                    LOGGER.at(Level.WARNING).log("Player reference is null");
+                    return;
+                }
+                var playerRefComponent = playerRef.getStore()
+                    .getComponent(playerRef, PlayerRef.getComponentType());
+                if (playerRefComponent == null) {
+                    LOGGER.at(Level.WARNING).log("Player ref component is null");
+                    return;
+                }
+                var playerId = playerRefComponent.getUuid();
 
-                    PlayerClassContextManager.trackPlayer(
-                        playerId,
-                        player,
-                        playerRef.getStore(),
-                        playerRef
-                    );
-                    ClassesCore.getClassServiceIfPresent().ifPresent(service -> {
-                        if (service.hasSelectedClass(playerId)) {
-                            service.getSelectedClassDefinition(playerId)
-                                .ifPresentOrElse(
-                                    classDef -> playerRestrictionCache.setClass(playerId, classDef),
-                                    () -> playerRestrictionCache.clear(playerId)
-                                );
-                        } else {
-                            if (config.get().isEnableClassSelectionUIOnJoin())
-                                CommandManager.get().handleCommand(playerRefComponent, "class");
-                            playerRestrictionCache.clear(playerId);
-                        }
-                        equipBlockManager.validateArmorOnReady(event.getPlayer());
-                    });
-                });
-            this.getEventRegistry()
-                .registerGlobal(PlayerDisconnectEvent.class, (event) -> {
-                    var playerId = event.getPlayerRef().getUuid();
-
-                    PlayerClassContextManager.clear(playerId);
-
-                    ClassesCore.getClassServiceIfPresent()
-                        .ifPresent(service -> service.evictPlayer(playerId));
-
-                    if (config.get().isEnableClassItemRestrictions()) {
-                        ClassesCore.getPlayerRestrictionCache().clear(playerId);
-                        itemBlockPacketManager.getHandCheckState().remove(playerId);
-                        itemBlockPacketManager.clearPlayer(playerId);
+                PlayerClassContextManager.trackPlayer(
+                    playerId,
+                    player,
+                    playerRef.getStore(),
+                    playerRef
+                );
+                ClassesCore.getClassServiceIfPresent().ifPresent(service -> {
+                    if (service.hasSelectedClass(playerId)) {
+                        service.getSelectedClassDefinition(playerId)
+                            .ifPresentOrElse(
+                                classDef -> playerRestrictionCache.setClass(playerId, classDef),
+                                () -> playerRestrictionCache.clear(playerId)
+                            );
+                    } else {
+                        if (config.get().isEnableClassSelectionUIOnJoin())
+                            CommandManager.get().handleCommand(playerRefComponent, "class");
                         playerRestrictionCache.clear(playerId);
                     }
+                    if (config.get().isEnableClassItemRestrictions()) {
+                        equipBlockManager.validateArmorOnReady(event.getPlayer());
+                    }
                 });
-        }
+            });
+        this.getEventRegistry()
+            .registerGlobal(PlayerDisconnectEvent.class, (event) -> {
+                var playerId = event.getPlayerRef().getUuid();
+
+                PlayerClassContextManager.clear(playerId);
+
+                ClassesCore.getClassServiceIfPresent()
+                    .ifPresent(service -> service.evictPlayer(playerId));
+
+                if (config.get().isEnableClassItemRestrictions()) {
+                    ClassesCore.getPlayerRestrictionCache().clear(playerId);
+                    itemBlockPacketManager.getHandCheckState().remove(playerId);
+                    itemBlockPacketManager.clearPlayer(playerId);
+                    playerRestrictionCache.clear(playerId);
+                }
+            });
         LOGGER.at(Level.INFO)
             .log("ClassesCore setup complete. Loaded " + classRegistry.all().size() + " classes.");
         LOGGER.at(Level.INFO)
@@ -140,6 +142,7 @@ public class ClassesCore extends JavaPlugin {
 
     @Override
     protected void start() {
+        com.azuredoom.classescore.util.StatApplier.registerStatLevelListeners();
         if (PluginManager.get().getPlugin(new PluginIdentifier("HelpChat", "PlaceholderAPI")) != null) {
             PlaceholderAPICompat.register();
         }
@@ -161,12 +164,16 @@ public class ClassesCore extends JavaPlugin {
     }
 
     public void registerAllSystems() {
-        getEntityStoreRegistry().registerSystem(
-            new HandGateTickingSystem(itemBlockPacketManager.getHandCheckState())
-        );
-        getEntityStoreRegistry().registerSystem(equipBlockManager);
+        if (config.get().isEnableClassItemRestrictions()) {
+            getEntityStoreRegistry().registerSystem(
+                new HandGateTickingSystem(itemBlockPacketManager.getHandCheckState())
+            );
+            getEntityStoreRegistry().registerSystem(equipBlockManager);
+        }
         getEntityStoreRegistry().registerSystem(new ClassDamageSystem());
-        getEntityStoreRegistry().registerSystem(new StatsTickingSystem());
+        getEntityStoreRegistry().registerSystem(new WeaponPerkSystem());
+        getEntityStoreRegistry().registerSystem(new WeaponPerkSystem.Effects());
+
     }
 
     public static Config<ClassesCoreConfig> getConfig() {

@@ -27,7 +27,8 @@ public record ClassDefinition(
     List<StatDefinition> stats,
     List<PassiveDefinition> passives,
     EquipmentRules equipmentRules,
-    AssetSource source
+    AssetSource source,
+    List<WeaponPerkDefinition> weaponPerks
 ) {
 
     public ClassDefinition(
@@ -39,14 +40,14 @@ public record ClassDefinition(
         EquipmentRules equipmentRules,
         AssetSource source
     ) {
-        this.id = id;
-        this.displayName = displayName;
-        this.description = description;
-        this.stats = stats == null ? Collections.emptyList() : List.copyOf(stats);
-        this.passives = passives == null ? Collections.emptyList() : List.copyOf(passives);
-        this.equipmentRules = equipmentRules == null
-            ? new EquipmentRules(Collections.emptySet(), Collections.emptySet())
-            : equipmentRules;
-        this.source = source;
+        this(id, displayName, description, stats, passives, equipmentRules, source, List.of());
+    }
+
+    public ClassDefinition {
+        stats = stats == null ? List.of() : List.copyOf(stats);
+        passives = passives == null ? List.of() : List.copyOf(passives);
+        equipmentRules = equipmentRules == null
+            ? new EquipmentRules(Collections.emptySet(), Collections.emptySet()) : equipmentRules;
+        weaponPerks = weaponPerks == null ? List.of() : List.copyOf(weaponPerks);
     }
 }
