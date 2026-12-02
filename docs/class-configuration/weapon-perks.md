@@ -1,3 +1,10 @@
+---
+title: "Weapon-aligned class perks"
+order: 12
+published: true
+draft: false
+---
+
 # Weapon-aligned class perks
 
 Weapon perks reward players for using class-aligned weapons without preventing experimentation with other equipment. Unlike class passives, perks require a matching weapon and can unlock at specific levels, activate by chance, and have individual cooldowns.
