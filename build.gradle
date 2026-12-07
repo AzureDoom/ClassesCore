@@ -45,6 +45,7 @@ hytaleTools {
     disabledByDefault = project.disabled_by_default.toString().toBoolean()
     includesPack = project.includes_pack.toString().toBoolean()
     patchline = project.patchline.toString()
+    generateAssetsBinary = project.generateAssetsBinary.toString().toBoolean()
 
     debugEnabled = true
     debugPort = 5005
