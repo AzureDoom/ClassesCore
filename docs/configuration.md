@@ -53,3 +53,13 @@ When enabled, a UI is shown to players upon joining the server to select their c
 **Default:** `true`
 
 Set to `false` to exclude the `blademaster` class ID from the registry, including external definitions with that ID. Have existing Blademaster players leave the class before disabling it. Restart the server after editing.
+
+## `Weapon_Perk_Debug_Chat` (Boolean)
+**Default:** `false`
+
+Reports successful and unsuccessful weapon perk applications to the affected player after eligibility, cooldown and chance checks pass.
+
+## `Weapon_Perk_Debug_Log` (Boolean)
+**Default:** `false`
+
+Reports the same application results in the server log with the player UUID. Unexpected exceptions are logged as warnings even when debugging is disabled. Ordinary chance misses and cooldown skips are not reported.

@@ -7,7 +7,9 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.SystemGroup;
 import com.hypixel.hytale.component.query.Query;
+import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.entityeffect.config.EntityEffect;
+import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.entity.effect.EffectControllerComponent;
 import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
@@ -68,7 +70,7 @@ public class WeaponPerkSystem extends DamageEventSystem {
         if (!(damage.getAmount() > 0) || !(damage.getSource() instanceof Damage.EntitySource source))
             return;
         var attacker = source.getRef();
-        if (!attacker.isValid())
+        if (!attacker.isValid() || attacker.getStore() != store)
             return;
         var victim = chunk.getReferenceTo(index);
         var victimPlayer = cb.getComponent(victim, PlayerRef.getComponentType());
@@ -125,15 +127,42 @@ public class WeaponPerkSystem extends DamageEventSystem {
                 if (perk.cooldownSeconds() > 0) {
                     cooldowns.put(key, now + perk.cooldownSeconds() * 1_000_000_000L);
                 }
-                boolean applied = switch (perk.type()) {
-                    case DAMAGE_MULTIPLIER -> scale(damage, perk.value());
-                    case DAMAGE_REDUCTION -> scale(damage, 1 - perk.value());
-                    case TARGET_EFFECT -> applyEffect(cb, victim, perk);
-                    case SELF_EFFECT -> applyEffect(cb, playerEntity, perk);
-                };
+                boolean applied;
+                try {
+                    applied = switch (perk.type()) {
+                        case DAMAGE_MULTIPLIER -> scale(damage, perk.value());
+                        case DAMAGE_REDUCTION -> scale(damage, 1 - perk.value());
+                        case TARGET_EFFECT -> applyEffect(cb, victim, perk, player.getUuid());
+                        case SELF_EFFECT -> applyEffect(cb, playerEntity, perk, player.getUuid());
+                    };
+                } catch (RuntimeException ex) {
+                    cooldowns.remove(key);
+                    ClassesCore.LOGGER.atWarning()
+                        .withCause(ex)
+                        .log("Weapon perk failed: " + perk.id() + " player=" + player.getUuid());
+                    debug(player, definition.id(), perk.id(), "FAILED: " + ex.getMessage());
+                    continue;
+                }
                 if (!applied && perk.cooldownSeconds() > 0)
                     cooldowns.remove(key);
+                debug(
+                    player,
+                    definition.id(),
+                    perk.id(),
+                    applied ? "ACTIVATED" : "NOT APPLIED: effect rejected or damage unchanged"
+                );
             }
+        }
+    }
+
+    public static void debug(PlayerRef player, String classId, String perkId, String status) {
+        var config = ClassesCore.getConfig().get();
+        var message = "[ClassesCore] " + classId + "/" + perkId + ": " + status;
+        if (config.isWeaponPerkDebugChat()) {
+            player.sendMessage(Message.raw(message));
+        }
+        if (config.isWeaponPerkDebugLog()) {
+            ClassesCore.LOGGER.atInfo().log(message + " player=" + player.getUuid());
         }
     }
 
