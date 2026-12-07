@@ -112,6 +112,10 @@ public final class ClassesBootstrap {
         var result = loader.loadAll();
 
         for (var entry : result.snapshot().mergedAssets().entrySet()) {
+            if (!config.isEnableBlademasterTemplate() && "blademaster".equalsIgnoreCase(entry.getKey())) {
+                registry.remove(entry.getKey());
+                continue;
+            }
             registrar.add(entry.getKey(), entry.getValue());
         }
 

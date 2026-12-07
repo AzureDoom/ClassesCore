@@ -28,6 +28,12 @@ public class ClassesCoreConfig {
             (exConfig, _) -> exConfig.enableClassSelectionUIOnJoin
         )
         .add()
+        .append(
+            new KeyedCodec<>("Enable_Blademaster_Template", Codec.BOOLEAN),
+            (c, v, _) -> c.enableBlademasterTemplate = v,
+            (c, _) -> c.enableBlademasterTemplate
+        )
+        .add()
         .build();
 
     private String jdbcConnection = "jdbc:h2:file:./mods/com.azuredoom_classescore/data/classescore;MODE=PostgreSQL";
@@ -35,6 +41,12 @@ public class ClassesCoreConfig {
     private boolean enableClassItemRestrictions = true;
 
     private boolean enableClassSelectionUIOnJoin = true;
+
+    private boolean enableBlademasterTemplate = true;
+
+    public boolean isEnableBlademasterTemplate() {
+        return enableBlademasterTemplate;
+    }
 
     private ClassesCoreConfig() {}
 

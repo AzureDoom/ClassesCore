@@ -49,3 +49,7 @@ When enabled, the [Equipment Rules](https://wiki.hytalemodding.dev/mod/classesco
 **Default:** `true`
 
 When enabled, a UI is shown to players upon joining the server to select their class if they have not yet selected one.
+## `Enable_Blademaster_Template` (Boolean)
+**Default:** `true`
+
+Set to `false` to exclude the `blademaster` class ID from the registry, including external definitions with that ID. Have existing Blademaster players leave the class before disabling it. Restart the server after editing.
