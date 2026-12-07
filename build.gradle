@@ -67,6 +67,7 @@ dependencies {
     compileOnly 'at.helpch:placeholderapi-hytale:1.0.8'
     compileOnly 'curse.maven:hyui-1431415:7820303'
     compileOnly 'curse.maven:beacon-1520383:8790104'
+    compileOnly 'curse.maven:buffeffects-1793268:10105472'
     //vineImplementation 'modtale:3e453e84-81af-46bf-9e7d-c7de99d9c4f0:0.1.0-alpha@jar'
 
     shadowBundle 'com.h2database:h2:2.4.240'
@@ -154,6 +155,7 @@ hytalePublisher {
         required "tagcore"
         optional "hyui"
         optional "beacon"
+        optional "buff-effects"
     }
 
     modifold {

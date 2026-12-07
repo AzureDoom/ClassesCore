@@ -27,6 +27,7 @@ import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
 import com.azuredoom.classescore.ClassesCore;
+import com.azuredoom.classescore.compat.BuffEffectsCompat;
 import com.azuredoom.classescore.data.WeaponPerkDefinition;
 import com.azuredoom.classescore.util.ItemPatternMatcher;
 
@@ -177,11 +178,29 @@ public class WeaponPerkSystem extends DamageEventSystem {
     private static boolean applyEffect(
         CommandBuffer<EntityStore> cb,
         Ref<EntityStore> target,
-        WeaponPerkDefinition perk
+        WeaponPerkDefinition perk,
+        UUID actor
     ) {
+        if (!target.isValid() || target.getStore() != cb.getStore()) {
+            throw new IllegalStateException("Invalid effect target");
+        }
         var effect = EntityEffect.getAssetMap().getAsset(perk.effectId());
+        if (effect == null && perk.effectId().contains("/")) {
+            var targetPlayer = cb.getComponent(target, PlayerRef.getComponentType());
+            var uuid = cb.getComponent(target, UUIDComponent.getComponentType());
+            var targetId = targetPlayer != null ? targetPlayer.getUuid() : uuid != null ? uuid.getUuid() : null;
+            if (targetId == null) {
+                throw new IllegalStateException("Missing BuffEffects target UUID");
+            }
+            return BuffEffectsCompat.apply(targetId, perk.effectId(), actor);
+        }
         var controller = cb.getComponent(target, EffectControllerComponent.getComponentType());
-        return effect != null && controller != null && controller.addEffect(target, effect, cb);
+        if (effect == null || controller == null) {
+            throw new IllegalStateException(
+                effect == null ? "Unknown effect: " + perk.effectId() : "Missing effect controller"
+            );
+        }
+        return controller.addEffect(target, effect, cb);
     }
 
     @Override

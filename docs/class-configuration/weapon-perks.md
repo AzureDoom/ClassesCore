@@ -74,6 +74,12 @@ This example grants sword mastery at level 1, a chance to poison enemies at leve
 
 Multiple eligible multipliers stack multiplicatively. Effects use the duration and overlap behavior configured by the referenced EntityEffect asset.
 
+## BuffEffects compatibility
+
+When BuffEffects is installed, both `target_effect` and `self_effect` support custom sidecar effects using their full `Group:Name/effect_id` reference in `effectId`, for example `Acme:Potions/swiftness`. Use the actual ID from the loaded sidecar. No new configuration field is required.
+
+Native effect IDs retain their existing behavior. BuffEffects manages its own effect duration, stacking, permissions and caps. ClassesCore retains its activation chance, weapon requirements and cooldown; refused applications do not consume the cooldown and their reason is available through perk debugging. BuffEffects is optional and native perks continue working without it.
+
 ## Configuration properties
 
 | Property | Default | Description |
@@ -86,7 +92,7 @@ Multiple eligible multipliers stack multiplicatively. Effects use the duration a
 | `chance` | `1.0` | Activation probability from 0 to 1; 0.25 means 25%. |
 | `cooldownSeconds` | `0` | Seconds between activations. Zero means no cooldown. |
 | `damageCauses` | Empty | Exact, case-sensitive damage cause asset IDs. |
-| `effectId` | Required for effect perks | EntityEffect asset ID to apply. |
+| `effectId` | Required for effect perks | Native EntityEffect asset ID or full BuffEffects effect reference. |
 
 Both effect perk types require a positive cooldown and explicit `damageCauses` to limit damage-over-time re-procs. Damage cause filtering is optional for damage modifiers.
 

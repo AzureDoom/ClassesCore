@@ -20,7 +20,8 @@
     "OptionalDependencies": {
         "Ellie:HyUI": "*",
         "org.herolias:DynamicTooltipsLib": "*",
-        "Alechilles:Beacon": "*"
+        "Alechilles:Beacon": "*",
+        "Hledjolf:BuffEffects": ">=1.0.0"
     },
     "DisabledByDefault": false,
     "Main": "com.azuredoom.classescore.ClassesCore",
