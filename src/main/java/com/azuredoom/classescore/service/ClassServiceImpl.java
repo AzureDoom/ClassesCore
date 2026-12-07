@@ -93,7 +93,7 @@ public final class ClassServiceImpl {
      * @throws IllegalArgumentException if {@code classId} is null, blank, or invalid
      * @throws IllegalStateException    if the player has already selected a class
      */
-    public void selectClass(UUID playerId, String classId) {
+    public synchronized void selectClass(UUID playerId, String classId) {
         Objects.requireNonNull(playerId, "playerId");
 
         if (hasSelectedClass(playerId)) {
@@ -112,8 +112,11 @@ public final class ClassServiceImpl {
 
         repository.savePlayerState(state);
 
+        boolean statsApplied = false;
         try {
             applyClassEffects(playerId, definition);
+            StatApplier.applyInitialClassStats(playerId, definition);
+            statsApplied = true;
 
             playerStateCache.put(playerId, Optional.of(state));
             restrictionCache.setClass(playerId, definition);
@@ -128,6 +131,9 @@ public final class ClassServiceImpl {
             restrictionCache.clear(playerId);
 
             try {
+                if (statsApplied) {
+                    StatApplier.removeInitialClassStats(playerId, definition);
+                }
                 removeClassEffects(playerId, definition);
             } catch (RuntimeException suppressed) {
                 ClassesCore.LOGGER.at(Level.WARNING)
@@ -149,7 +155,7 @@ public final class ClassServiceImpl {
      * @throws NullPointerException     if {@code playerId} is {@code null}
      * @throws IllegalArgumentException if {@code classId} is unknown or invalid
      */
-    public void clearClass(UUID playerId, String classId) {
+    public synchronized void clearClass(UUID playerId, String classId) {
         Objects.requireNonNull(playerId, "playerId");
 
         if (classId == null || classId.isBlank()) {
@@ -159,14 +165,26 @@ public final class ClassServiceImpl {
         var definition = classRegistry.get(classId)
             .orElseThrow(() -> new IllegalArgumentException("Unknown class id: " + classId));
 
-        removeClassEffects(playerId, definition);
+        var selected = getPlayerState(playerId).orElseThrow(
+            () -> new IllegalStateException("Player has no selected class")
+        );
+        if (!selected.classId().equalsIgnoreCase(definition.id())) {
+            throw new IllegalArgumentException("Class does not match selected class");
+        }
 
+        removeClassEffects(playerId, definition);
+        boolean statsRemoved = false;
         try {
+            StatApplier.removeInitialClassStats(playerId, definition);
+            statsRemoved = true;
             repository.deletePlayerState(playerId);
             playerStateCache.put(playerId, Optional.empty());
             restrictionCache.clear(playerId);
         } catch (RuntimeException ex) {
             try {
+                if (statsRemoved) {
+                    StatApplier.applyInitialClassStats(playerId, definition);
+                }
                 applyClassEffects(playerId, definition);
             } catch (RuntimeException suppressed) {
                 ClassesCore.LOGGER.at(Level.WARNING)
@@ -266,8 +284,6 @@ public final class ClassServiceImpl {
      */
     private void applyClassEffects(UUID playerId, ClassDefinition definition) {
         var playerContext = PlayerUtils.getPlayerContext(playerId).orElseThrow();
-
-        StatApplier.applyInitialClassStats(playerId, definition);
 
         for (var passive : definition.passives()) {
             var index = resolveStatIndex(passive.id());

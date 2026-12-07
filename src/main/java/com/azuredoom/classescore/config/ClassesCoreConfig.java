@@ -34,6 +34,18 @@ public class ClassesCoreConfig {
             (c, _) -> c.enableBlademasterTemplate
         )
         .add()
+        .append(
+            new KeyedCodec<>("Weapon_Perk_Debug_Chat", Codec.BOOLEAN),
+            (c, v, _) -> c.weaponPerkDebugChat = v,
+            (c, _) -> c.weaponPerkDebugChat
+        )
+        .add()
+        .append(
+            new KeyedCodec<>("Weapon_Perk_Debug_Log", Codec.BOOLEAN),
+            (c, v, _) -> c.weaponPerkDebugLog = v,
+            (c, _) -> c.weaponPerkDebugLog
+        )
+        .add()
         .build();
 
     private String jdbcConnection = "jdbc:h2:file:./mods/com.azuredoom_classescore/data/classescore;MODE=PostgreSQL";
@@ -44,8 +56,20 @@ public class ClassesCoreConfig {
 
     private boolean enableBlademasterTemplate = true;
 
+    private boolean weaponPerkDebugChat;
+
+    private boolean weaponPerkDebugLog;
+
     public boolean isEnableBlademasterTemplate() {
         return enableBlademasterTemplate;
+    }
+
+    public boolean isWeaponPerkDebugChat() {
+        return weaponPerkDebugChat;
+    }
+
+    public boolean isWeaponPerkDebugLog() {
+        return weaponPerkDebugLog;
     }
 
     private ClassesCoreConfig() {}

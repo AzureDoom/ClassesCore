@@ -86,18 +86,38 @@ public final class StatApplier {
      * @param classDefinition The class definition containing the base stats and scaling information to apply.
      */
     public static void applyInitialClassStats(UUID playerUUID, ClassDefinition classDefinition) {
+        changeClassStats(playerUUID, classDefinition, 1);
+    }
+
+    public static void removeInitialClassStats(UUID playerUUID, ClassDefinition classDefinition) {
+        changeClassStats(playerUUID, classDefinition, -1);
+    }
+
+    private static void changeClassStats(UUID playerUUID, ClassDefinition classDefinition, int direction) {
         LevelingCoreApi.getLevelServiceIfPresent().ifPresent(levelService -> {
             var level = levelService.getLevel(playerUUID);
+            var original = new java.util.EnumMap<StatType, Integer>(StatType.class);
+            try {
+                for (var statDef : classDefinition.stats()) {
+                    var statType = StatType.fromJson(statDef.id());
 
-            for (var statDef : classDefinition.stats()) {
-                var statType = StatType.fromJson(statDef.id());
+                    var amount = statDef.base();
+                    if (level > 1) {
+                        amount += (level - 1) * statDef.perLevel();
+                    }
 
-                var amount = statDef.base();
-                if (level > 1) {
-                    amount += (level - 1) * statDef.perLevel();
+                    original.putIfAbsent(statType, getStat(levelService, playerUUID, statType));
+                    StatApplier.addToStat(levelService, playerUUID, statType, direction * amount);
                 }
-
-                StatApplier.addToStat(levelService, playerUUID, statType, amount);
+            } catch (RuntimeException ex) {
+                original.forEach((type, value) -> {
+                    try {
+                        setStat(levelService, playerUUID, type, value);
+                    } catch (RuntimeException rollback) {
+                        ex.addSuppressed(rollback);
+                    }
+                });
+                throw ex;
             }
         });
     }

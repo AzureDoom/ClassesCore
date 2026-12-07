@@ -201,7 +201,7 @@ public class ClassesCore extends JavaPlugin {
 
     public void reloadClasses() {
         try {
-            var newBootstrap = bootstrap.bootstrap();
+            var newBootstrap = new ClassesBootstrap(this, config.get()).bootstrap();
 
             if (activeBootstrap != null) {
                 activeBootstrap.closeable().close();
