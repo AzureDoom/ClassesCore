@@ -1,7 +1,7 @@
 package com.azuredoom.classescore.compat;
 
 import com.hypixel.hytale.logger.HytaleLogger;
-import com.hypixel.hytale.server.core.HytaleServer;
+import com.hypixel.hytale.server.core.task.TaskRegistry;
 import com.hypixel.hytale.server.core.universe.Universe;
 
 import java.io.IOException;
@@ -32,7 +32,7 @@ public class HStats {
 
     private final HytaleLogger logger;
 
-    public HStats(String modUUID, String modVersion, HytaleLogger logger) {
+    public HStats(String modUUID, String modVersion, HytaleLogger logger, TaskRegistry taskRegistry) {
         this.modUUID = modUUID;
         this.modVersion = modVersion;
         this.logger = logger;
@@ -45,7 +45,7 @@ public class HStats {
 
         logMetrics();
         addModToServer();
-        HytaleServer.SCHEDULED_EXECUTOR.scheduleAtFixedRate(this::logMetrics, 5, 5, TimeUnit.MINUTES);
+        taskRegistry.scheduleAtFixedRate(this::logMetrics, 5, 5, TimeUnit.MINUTES);
     }
 
     private void logMetrics() {

@@ -29,3 +29,5 @@ classescore.ui.selectclasstocontinue=Select a class to continue.
 
 classescore.reload.success = Reloaded {total} classes.
 classescore.reload.failed = Failed to reload classes. Check server logs.
+classescore.input.openClassSelection.name = Open class selection
+classescore.input.openClassSelection.description = Open the class selection screen

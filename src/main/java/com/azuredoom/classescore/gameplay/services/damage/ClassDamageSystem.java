@@ -12,7 +12,7 @@ import com.hypixel.hytale.server.core.modules.entity.damage.DamageEventSystem;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageModule;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 import org.checkerframework.checker.nullness.compatqual.NullableDecl;
 
@@ -52,12 +52,15 @@ public class ClassDamageSystem extends DamageEventSystem {
         if (isPlayer)
             return;
 
-        final var npcEntity = archetypeChunk.getComponent(index, Objects.requireNonNull(NPCEntity.getComponentType()));
+        final var npcEntity = archetypeChunk.getComponent(
+            index,
+            Objects.requireNonNull(NPCComponent.getComponentType())
+        );
         if (npcEntity == null) {
             return;
         }
-        var victimNPCRef = npcEntity.getReference();
-        if (victimNPCRef == null) {
+        var victimNPCRef = archetypeChunk.getReferenceTo(index);
+        if (!victimNPCRef.isValid() || victimNPCRef.getStore() != store) {
             return;
         }
 
@@ -131,7 +134,7 @@ public class ClassDamageSystem extends DamageEventSystem {
     @Override
     public Query<EntityStore> getQuery() {
         return Query.and(
-            NPCEntity.getComponentType(),
+            NPCComponent.getComponentType(),
             Query.not(EntityModule.get().getPlayerComponentType())
         );
     }

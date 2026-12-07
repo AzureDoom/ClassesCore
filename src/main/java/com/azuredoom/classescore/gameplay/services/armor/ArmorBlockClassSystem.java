@@ -2,12 +2,12 @@ package com.azuredoom.classescore.gameplay.services.armor;
 
 import com.azuredoom.levelingcore.systems.equipment.ArmorBlockLevelSystem;
 import com.hypixel.hytale.component.CommandBuffer;
-import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
 import com.hypixel.hytale.server.core.inventory.transaction.*;
+import com.hypixel.hytale.server.core.task.TaskRegistry;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.jetbrains.annotations.NotNull;
@@ -25,9 +25,15 @@ public class ArmorBlockClassSystem extends ArmorBlockLevelSystem {
 
     private final PlayerRestrictionCache restrictionCache;
 
+    private TaskRegistry taskRegistry;
+
     public ArmorBlockClassSystem(PlayerRestrictionCache restrictionCache) {
         super();
         this.restrictionCache = restrictionCache;
+    }
+
+    public void setTaskRegistry(TaskRegistry taskRegistry) {
+        this.taskRegistry = taskRegistry;
     }
 
     @Override
@@ -138,7 +144,7 @@ public class ArmorBlockClassSystem extends ArmorBlockLevelSystem {
         }
         var playerUuid = playerRefComponent.getUuid();
         ignoreArmorEvents.add(playerUuid);
-        HytaleServer.SCHEDULED_EXECUTOR.schedule(
+        taskRegistry.schedule(
             () -> ignoreArmorEvents.remove(playerUuid),
             500L,
             TimeUnit.MILLISECONDS

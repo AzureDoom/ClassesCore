@@ -19,7 +19,8 @@ import com.hypixel.hytale.server.core.modules.entity.damage.DamageEventSystem;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageModule;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -63,9 +64,9 @@ public class WeaponPerkSystem extends DamageEventSystem {
     @Override
     public void handle(
         int index,
-        ArchetypeChunk<EntityStore> chunk,
-        Store<EntityStore> store,
-        CommandBuffer<EntityStore> cb,
+        @NotNull ArchetypeChunk<EntityStore> chunk,
+        @NotNull Store<EntityStore> store,
+        @NotNull CommandBuffer<EntityStore> cb,
         Damage damage
     ) {
         if (!(damage.getAmount() > 0) || !(damage.getSource() instanceof Damage.EntitySource source))
@@ -79,8 +80,8 @@ public class WeaponPerkSystem extends DamageEventSystem {
         boolean defending = victimPlayer != null;
         if (
             defending
-                ? cb.getComponent(attacker, NPCEntity.getComponentType()) == null
-                : attackerPlayer == null || cb.getComponent(victim, NPCEntity.getComponentType()) == null
+                ? cb.getComponent(attacker, NPCComponent.getComponentType()) == null
+                : attackerPlayer == null || cb.getComponent(victim, NPCComponent.getComponentType()) == null
         )
             return;
         var player = defending ? victimPlayer : attackerPlayer;
@@ -210,6 +211,6 @@ public class WeaponPerkSystem extends DamageEventSystem {
 
     @Override
     public Query<EntityStore> getQuery() {
-        return Query.or(PlayerRef.getComponentType(), NPCEntity.getComponentType());
+        return Query.or(PlayerRef.getComponentType(), NPCComponent.getComponentType());
     }
 }

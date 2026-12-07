@@ -4,6 +4,7 @@ import com.hypixel.hytale.common.plugin.PluginIdentifier;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.command.system.CommandManager;
 import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
+import com.hypixel.hytale.server.core.event.events.player.PlayerInputActionEvent;
 import com.hypixel.hytale.server.core.event.events.player.PlayerReadyEvent;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
@@ -68,7 +69,13 @@ public class ClassesCore extends JavaPlugin {
         classRegistry = activeBootstrap.registry();
 
         this.getCommandRegistry().registerCommand(new ClassSelectionCommand(this));
+        this.registerInputAction(
+            PlayerInputActionEvent.Started.class,
+            "ClassesCore_OpenClassSelection",
+            event -> CommandManager.get().handleCommand(event.getPlayerRefComponent(), "class")
+        );
 
+        equipBlockManager.setTaskRegistry(getTaskRegistry());
         this.registerAllSystems();
         if (config.get().isEnableClassItemRestrictions()) {
             itemBlockPacketManager.start();
@@ -137,7 +144,7 @@ public class ClassesCore extends JavaPlugin {
                     .map(ClassDefinition::id)
                     .toList()
             );
-        new HStats("213bd24b-c5bb-4d50-a897-eb8bf7956a5e", "0.1.4", LOGGER);
+        new HStats("213bd24b-c5bb-4d50-a897-eb8bf7956a5e", "0.1.4", LOGGER, getTaskRegistry());
     }
 
     @Override
