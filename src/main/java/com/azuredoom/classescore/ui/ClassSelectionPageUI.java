@@ -321,7 +321,20 @@ public final class ClassSelectionPageUI extends InteractiveCustomUIPage<ClassSel
         setText(ui, "#classcount", BaseLangMessages.UI_AVAILABLE_CLASSES.param("count", state.totalClassCount()));
 
         setText(ui, "#previewname", Message.raw(state.previewName()));
-        setText(ui, "#previewdescription", Message.raw(state.previewDescription()));
+        var description = UIUtil.safe(state.previewDescription());
+        ui.clear("#previewdescriptionhost");
+        ui.append("#previewdescriptionhost", "Pages/ClassesCore/ClassPreviewScroll.ui");
+        ui.appendInline(
+            "#previewdescriptionscroll",
+            """
+                Label #previewdescription {
+                    Anchor: (Width: 238, Height: %d);
+                    Text: "";
+                    Style: (FontSize: 14, Wrap: true, TextColor: #d6e1ea);
+                }
+                """.formatted(UIUtil.previewDescriptionHeight(description))
+        );
+        setText(ui, "#previewdescription", Message.raw(description));
         setText(ui, "#statuslabel", Message.raw(state.statusText()));
 
         setText(
@@ -366,7 +379,7 @@ public final class ClassSelectionPageUI extends InteractiveCustomUIPage<ClassSel
             var isCurrent = def.id().equals(state.currentClassId());
 
             setText(ui, nameId, Message.raw(UIUtil.safe(def.displayName())));
-            setText(ui, descId, Message.raw(UIUtil.safe(def.description())));
+            setText(ui, descId, Message.raw(UIUtil.rowDescription(def.description())));
             setText(
                 ui,
                 statusId,

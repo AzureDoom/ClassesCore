@@ -1,5 +1,6 @@
 package com.azuredoom.classescore.util;
 
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
@@ -45,5 +46,55 @@ public final class UIUtil {
      */
     public static String safe(@Nullable String value) {
         return value == null ? "" : value;
+    }
+
+    public static String rowDescription(@Nullable String value) {
+        var text = safe(value).replaceAll("(?U)\\s+", " ").strip();
+        var lines = new ArrayList<String>();
+        while (!text.isEmpty() && lines.size() < 3) {
+            var limit = lines.size() == 2 ? 40 : 41;
+            if (text.codePointCount(0, text.length()) <= limit) {
+                lines.add(text);
+                text = "";
+                break;
+            }
+            var end = text.offsetByCodePoints(0, limit);
+            var space = text.lastIndexOf(' ', end);
+            if (space > 0) {
+                end = space;
+            }
+            lines.add(text.substring(0, end).stripTrailing());
+            text = text.substring(end).stripLeading();
+        }
+        if (!text.isEmpty()) {
+            var last = lines.size() - 1;
+            lines.set(last, lines.get(last) + "…");
+        }
+        return String.join("\n", lines);
+    }
+
+    public static int previewDescriptionHeight(@Nullable String value) {
+        var lines = 0;
+        for (var paragraph : safe(value).split("\\R", -1)) {
+            var columns = 0;
+            lines++;
+            for (var word : paragraph.split("(?U)\\s+")) {
+                var length = word.codePointCount(0, word.length());
+                if (length == 0) {
+                    continue;
+                }
+                if (columns > 0 && columns + 1 + length > 30) {
+                    lines++;
+                    columns = 0;
+                }
+                if (columns > 0) {
+                    columns++;
+                }
+                columns += length;
+                lines += (columns - 1) / 30;
+                columns = (columns - 1) % 30 + 1;
+            }
+        }
+        return Math.max(24, lines * 19 + 4);
     }
 }

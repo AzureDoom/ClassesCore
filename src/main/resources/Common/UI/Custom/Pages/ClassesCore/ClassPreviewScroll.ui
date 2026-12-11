@@ -1,0 +1,9 @@
+$C = "../../Common.ui";
+
+Group #previewdescriptionscroll {
+    FlexWeight: 1;
+    LayoutMode: TopScrolling;
+    KeepScrollPosition: false;
+    ScrollbarStyle: $C.@DefaultScrollbarStyle;
+    Padding: (Right: 8);
+}

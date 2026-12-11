@@ -213,7 +213,7 @@ public final class ClassSelectionPage {
         var list = GroupBuilder.group()
             .withId("class-list")
             .withLayoutMode("TopScrolling")
-            .withAnchor(size(510, 480))
+            .withAnchor(size(510, 450))
             .withKeepScrollPosition(true)
             .withPadding(new HyUIPadding().setRight(0))
             .withScrollbarStyle(ScrollbarStyle.defaultStyle());
@@ -226,7 +226,7 @@ public final class ClassSelectionPage {
         }
 
         panel.addChild(list);
-        panel.addChild(spacerH(-4));
+        panel.addChild(spacerH(8));
         panel.addChild(buildPaginationBar(state));
         return panel;
     }
@@ -244,7 +244,7 @@ public final class ClassSelectionPage {
         var row = GroupBuilder.group()
             .withId("row-" + index)
             .withLayoutMode("Left")
-            .withAnchor(size(468, 116))
+            .withAnchor(size(468, 126))
             .withOutlineColor("#314b6a")
             .withOutlineSize(1.0f)
             .withPadding(
@@ -270,7 +270,7 @@ public final class ClassSelectionPage {
             var isCurrent = def.id().equals(state.currentClassId());
 
             name = UIUtil.safe(def.displayName());
-            description = UIUtil.safe(def.description());
+            description = UIUtil.rowDescription(def.description());
             status = isCurrent
                 ? BaseLangMessages.UI_SELECTED.getAnsiMessage()
                 : (isPreview ? BaseLangMessages.UI_PREVIEWING.getAnsiMessage() : "");
@@ -285,7 +285,7 @@ public final class ClassSelectionPage {
         var textCol = GroupBuilder.group()
             .withId("row-text-" + index)
             .withLayoutMode("Top")
-            .withAnchor(size(340, 100));
+            .withAnchor(size(330, 110));
 
         textCol.addChild(
             LabelBuilder.label()
@@ -301,8 +301,8 @@ public final class ClassSelectionPage {
             LabelBuilder.label()
                 .withId("class-description-" + index)
                 .withText(description)
-                .withStyle(rowDescriptionStyle()) // wrap enabled
-                .withAnchor(size(316, 52))
+                .withStyle(rowDescriptionStyle())
+                .withAnchor(size(316, 64))
         );
 
         textCol.addChild(spacerH(4));
@@ -317,7 +317,7 @@ public final class ClassSelectionPage {
 
         row.addChild(textCol);
 
-        row.addChild(spacerW(16));
+        row.addChild(spacerW(8));
 
         row.addChild(
             ButtonBuilder.secondaryTextButton()
@@ -380,13 +380,20 @@ public final class ClassSelectionPage {
 
         panel.addChild(spacerH(6));
 
-        panel.addChild(
+        var descriptionScroll = GroupBuilder.group()
+            .withId("preview-description-scroll")
+            .withLayoutMode("TopScrolling")
+            .withAnchor(size(262, 250))
+            .withScrollbarStyle(ScrollbarStyle.defaultStyle());
+
+        descriptionScroll.addChild(
             LabelBuilder.label()
                 .withId("preview-description")
-                .withText(state.previewDescription())
+                .withText(UIUtil.safe(state.previewDescription()))
                 .withStyle(previewDescriptionStyle())
-                .withAnchor(size(262, 210))
+                .withAnchor(size(238, UIUtil.previewDescriptionHeight(state.previewDescription())))
         );
+        panel.addChild(descriptionScroll);
 
         panel.addChild(spacerH(12));
 
@@ -398,7 +405,7 @@ public final class ClassSelectionPage {
                 .withAnchor(size(222, 60))
         );
 
-        panel.addChild(spacerH(-30));
+        panel.addChild(spacerH(12));
 
         panel.addChild(
             ButtonBuilder.secondaryTextButton()
@@ -723,7 +730,9 @@ public final class ClassSelectionPage {
             .ifPresent(label -> label.withText(state.previewName()));
 
         ctx.getById("preview-description", LabelBuilder.class)
-            .ifPresent(label -> label.withText(state.previewDescription()));
+            .ifPresent(label -> label
+                .withText(UIUtil.safe(state.previewDescription()))
+                .withAnchor(size(238, UIUtil.previewDescriptionHeight(state.previewDescription()))));
 
         ctx.getById("status-label", LabelBuilder.class)
             .ifPresent(label -> label.withText(state.statusText()));
@@ -779,7 +788,7 @@ public final class ClassSelectionPage {
                 .ifPresent(label -> label.withText(UIUtil.safe(def.displayName())));
 
             ctx.getById(descId, LabelBuilder.class)
-                .ifPresent(label -> label.withText(UIUtil.safe(def.description())));
+                .ifPresent(label -> label.withText(UIUtil.rowDescription(def.description())));
 
             ctx.getById(statusId, LabelBuilder.class)
                 .ifPresent(

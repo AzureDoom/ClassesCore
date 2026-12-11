@@ -146,7 +146,7 @@ $C.@PageOverlay {
                         ScrollbarStyle: $C.@DefaultScrollbarStyle;
 
                         Group #row1 {
-                            Anchor: (Width: 500, Height: 116);
+                            Anchor: (Width: 500, Height: 126);
                             LayoutMode: Left;
                             Padding: (Left: 14, Right: 12, Top: 8, Bottom: 8);
                             Background: @RowBackground;
@@ -154,7 +154,7 @@ $C.@PageOverlay {
                             OutlineSize: 1;
 
                             Group {
-                                Anchor: (Width: 370, Height: 100);
+                                Anchor: (Width: 350, Height: 110);
                                 LayoutMode: Top;
 
                                 Label #classname1 {
@@ -164,7 +164,7 @@ $C.@PageOverlay {
                                 }
 
                                 Label #classdescription1 {
-                                    Anchor: (Height: 56);
+                                    Anchor: (Height: 64);
                                     Padding: (Top: 4);
                                     Text: "";
                                     Style: @RowDescriptionStyle;
@@ -181,7 +181,7 @@ $C.@PageOverlay {
                             Group { FlexWeight: 1; }
 
                             TextButton #preview1 {
-                                Anchor: (Top: 33, Width: 88, Height: 34);
+                                Anchor: (Top: 38, Width: 88, Height: 34);
                                 Text: "View";
                                 Style: $C.@DefaultTextButtonStyle;
                             }
@@ -190,7 +190,7 @@ $C.@PageOverlay {
                         Group { Anchor: (Height: 8); }
 
                         Group #row2 {
-                            Anchor: (Width: 500, Height: 116);
+                            Anchor: (Width: 500, Height: 126);
                             LayoutMode: Left;
                             Padding: (Left: 14, Right: 12, Top: 8, Bottom: 8);
                             Background: @RowBackground;
@@ -198,18 +198,18 @@ $C.@PageOverlay {
                             OutlineSize: 1;
 
                             Group {
-                                Anchor: (Width: 370, Height: 100);
+                                Anchor: (Width: 350, Height: 110);
                                 LayoutMode: Top;
 
                                 Label #classname2 { Anchor: (Height: 22); Text: ""; Style: @RowNameStyle; }
-                                Label #classdescription2 { Anchor: (Height: 56); Padding: (Top: 4); Text: ""; Style: @RowDescriptionStyle; }
+                                Label #classdescription2 { Anchor: (Height: 64); Padding: (Top: 4); Text: ""; Style: @RowDescriptionStyle; }
                                 Label #rowstatus2 { Anchor: (Height: 18); Padding: (Top: 4); Text: ""; Style: @RowStatusStyle; }
                             }
 
                             Group { FlexWeight: 1; }
 
                             TextButton #preview2 {
-                                Anchor: (Top: 33, Width: 88, Height: 34);
+                                Anchor: (Top: 38, Width: 88, Height: 34);
                                 Text: "View";
                                 Style: $C.@DefaultTextButtonStyle;
                             }
@@ -218,7 +218,7 @@ $C.@PageOverlay {
                         Group { Anchor: (Height: 8); }
 
                         Group #row3 {
-                            Anchor: (Width: 500, Height: 116);
+                            Anchor: (Width: 500, Height: 126);
                             LayoutMode: Left;
                             Padding: (Left: 14, Right: 12, Top: 8, Bottom: 8);
                             Background: @RowBackground;
@@ -226,18 +226,18 @@ $C.@PageOverlay {
                             OutlineSize: 1;
 
                             Group {
-                                Anchor: (Width: 370, Height: 100);
+                                Anchor: (Width: 350, Height: 110);
                                 LayoutMode: Top;
 
                                 Label #classname3 { Anchor: (Height: 22); Text: ""; Style: @RowNameStyle; }
-                                Label #classdescription3 { Anchor: (Height: 56); Padding: (Top: 4); Text: ""; Style: @RowDescriptionStyle; }
+                                Label #classdescription3 { Anchor: (Height: 64); Padding: (Top: 4); Text: ""; Style: @RowDescriptionStyle; }
                                 Label #rowstatus3 { Anchor: (Height: 18); Padding: (Top: 4); Text: ""; Style: @RowStatusStyle; }
                             }
 
                             Group { FlexWeight: 1; }
 
                             TextButton #preview3 {
-                                Anchor: (Top: 33, Width: 88, Height: 34);
+                                Anchor: (Top: 38, Width: 88, Height: 34);
                                 Text: "View";
                                 Style: $C.@DefaultTextButtonStyle;
                             }
@@ -246,7 +246,7 @@ $C.@PageOverlay {
                         Group { Anchor: (Height: 8); }
 
                         Group #row4 {
-                            Anchor: (Width: 500, Height: 116);
+                            Anchor: (Width: 500, Height: 126);
                             LayoutMode: Left;
                             Padding: (Left: 14, Right: 12, Top: 8, Bottom: 8);
                             Background: @RowBackground;
@@ -254,18 +254,18 @@ $C.@PageOverlay {
                             OutlineSize: 1;
 
                             Group {
-                                Anchor: (Width: 370, Height: 100);
+                                Anchor: (Width: 350, Height: 110);
                                 LayoutMode: Top;
 
                                 Label #classname4 { Anchor: (Height: 22); Text: ""; Style: @RowNameStyle; }
-                                Label #classdescription4 { Anchor: (Height: 56); Padding: (Top: 4); Text: ""; Style: @RowDescriptionStyle; }
+                                Label #classdescription4 { Anchor: (Height: 64); Padding: (Top: 4); Text: ""; Style: @RowDescriptionStyle; }
                                 Label #rowstatus4 { Anchor: (Height: 18); Padding: (Top: 4); Text: ""; Style: @RowStatusStyle; }
                             }
 
                             Group { FlexWeight: 1; }
 
                             TextButton #preview4 {
-                                Anchor: (Top: 33, Width: 88, Height: 34);
+                                Anchor: (Top: 38, Width: 88, Height: 34);
                                 Text: "View";
                                 Style: $C.@DefaultTextButtonStyle;
                             }
@@ -274,7 +274,7 @@ $C.@PageOverlay {
                         Group { Anchor: (Height: 8); }
 
                         Group #row5 {
-                            Anchor: (Width: 500, Height: 116);
+                            Anchor: (Width: 500, Height: 126);
                             LayoutMode: Left;
                             Padding: (Left: 14, Right: 12, Top: 8, Bottom: 8);
                             Background: @RowBackground;
@@ -282,18 +282,18 @@ $C.@PageOverlay {
                             OutlineSize: 1;
 
                             Group {
-                                Anchor: (Width: 370, Height: 100);
+                                Anchor: (Width: 350, Height: 110);
                                 LayoutMode: Top;
 
                                 Label #classname5 { Anchor: (Height: 22); Text: ""; Style: @RowNameStyle; }
-                                Label #classdescription5 { Anchor: (Height: 56); Padding: (Top: 4); Text: ""; Style: @RowDescriptionStyle; }
+                                Label #classdescription5 { Anchor: (Height: 64); Padding: (Top: 4); Text: ""; Style: @RowDescriptionStyle; }
                                 Label #rowstatus5 { Anchor: (Height: 18); Padding: (Top: 4); Text: ""; Style: @RowStatusStyle; }
                             }
 
                             Group { FlexWeight: 1; }
 
                             TextButton #preview5 {
-                                Anchor: (Top: 33, Width: 88, Height: 34);
+                                Anchor: (Top: 38, Width: 88, Height: 34);
                                 Text: "View";
                                 Style: $C.@DefaultTextButtonStyle;
                             }
@@ -302,7 +302,7 @@ $C.@PageOverlay {
                         Group { Anchor: (Height: 8); }
 
                         Group #row6 {
-                            Anchor: (Width: 500, Height: 116);
+                            Anchor: (Width: 500, Height: 126);
                             LayoutMode: Left;
                             Padding: (Left: 14, Right: 12, Top: 8, Bottom: 8);
                             Background: @RowBackground;
@@ -310,18 +310,18 @@ $C.@PageOverlay {
                             OutlineSize: 1;
 
                             Group {
-                                Anchor: (Width: 370, Height: 100);
+                                Anchor: (Width: 350, Height: 110);
                                 LayoutMode: Top;
 
                                 Label #classname6 { Anchor: (Height: 22); Text: ""; Style: @RowNameStyle; }
-                                Label #classdescription6 { Anchor: (Height: 56); Padding: (Top: 4); Text: ""; Style: @RowDescriptionStyle; }
+                                Label #classdescription6 { Anchor: (Height: 64); Padding: (Top: 4); Text: ""; Style: @RowDescriptionStyle; }
                                 Label #rowstatus6 { Anchor: (Height: 18); Padding: (Top: 4); Text: ""; Style: @RowStatusStyle; }
                             }
 
                             Group { FlexWeight: 1; }
 
                             TextButton #preview6 {
-                                Anchor: (Top: 33, Width: 88, Height: 34);
+                                Anchor: (Top: 38, Width: 88, Height: 34);
                                 Text: "View";
                                 Style: $C.@DefaultTextButtonStyle;
                             }
@@ -330,7 +330,7 @@ $C.@PageOverlay {
                         Group { Anchor: (Height: 8); }
 
                         Group #row7 {
-                            Anchor: (Width: 500, Height: 116);
+                            Anchor: (Width: 500, Height: 126);
                             LayoutMode: Left;
                             Padding: (Left: 14, Right: 12, Top: 8, Bottom: 8);
                             Background: @RowBackground;
@@ -338,18 +338,18 @@ $C.@PageOverlay {
                             OutlineSize: 1;
 
                             Group {
-                                Anchor: (Width: 370, Height: 100);
+                                Anchor: (Width: 350, Height: 110);
                                 LayoutMode: Top;
 
                                 Label #classname7 { Anchor: (Height: 22); Text: ""; Style: @RowNameStyle; }
-                                Label #classdescription7 { Anchor: (Height: 56); Padding: (Top: 4); Text: ""; Style: @RowDescriptionStyle; }
+                                Label #classdescription7 { Anchor: (Height: 64); Padding: (Top: 4); Text: ""; Style: @RowDescriptionStyle; }
                                 Label #rowstatus7 { Anchor: (Height: 18); Padding: (Top: 4); Text: ""; Style: @RowStatusStyle; }
                             }
 
                             Group { FlexWeight: 1; }
 
                             TextButton #preview7 {
-                                Anchor: (Top: 33, Width: 88, Height: 34);
+                                Anchor: (Top: 38, Width: 88, Height: 34);
                                 Text: "View";
                                 Style: $C.@DefaultTextButtonStyle;
                             }
@@ -358,7 +358,7 @@ $C.@PageOverlay {
                         Group { Anchor: (Height: 8); }
 
                         Group #row8 {
-                            Anchor: (Width: 500, Height: 116);
+                            Anchor: (Width: 500, Height: 126);
                             LayoutMode: Left;
                             Padding: (Left: 14, Right: 12, Top: 8, Bottom: 8);
                             Background: @RowBackground;
@@ -366,18 +366,18 @@ $C.@PageOverlay {
                             OutlineSize: 1;
 
                             Group {
-                                Anchor: (Width: 370, Height: 100);
+                                Anchor: (Width: 350, Height: 110);
                                 LayoutMode: Top;
 
                                 Label #classname8 { Anchor: (Height: 22); Text: ""; Style: @RowNameStyle; }
-                                Label #classdescription8 { Anchor: (Height: 56); Padding: (Top: 4); Text: ""; Style: @RowDescriptionStyle; }
+                                Label #classdescription8 { Anchor: (Height: 64); Padding: (Top: 4); Text: ""; Style: @RowDescriptionStyle; }
                                 Label #rowstatus8 { Anchor: (Height: 18); Padding: (Top: 4); Text: ""; Style: @RowStatusStyle; }
                             }
 
                             Group { FlexWeight: 1; }
 
                             TextButton #preview8 {
-                                Anchor: (Top: 33, Width: 88, Height: 34);
+                                Anchor: (Top: 38, Width: 88, Height: 34);
                                 Text: "View";
                                 Style: $C.@DefaultTextButtonStyle;
                             }
@@ -449,10 +449,9 @@ $C.@PageOverlay {
 
                     Group { Anchor: (Height: 6); }
 
-                    Label #previewdescription {
-                        Anchor: (Height: 210);
-                        Text: "";
-                        Style: @BodyStyle;
+                    Group #previewdescriptionhost {
+                        FlexWeight: 1;
+                        LayoutMode: Top;
                     }
 
                     Group { Anchor: (Height: 12); }
@@ -463,7 +462,7 @@ $C.@PageOverlay {
                         Style: @StatusStyle;
                     }
 
-                    Group { FlexWeight: 1; }
+                    Group { Anchor: (Height: 12); }
 
                     TextButton #confirmbtn {
                         Anchor: (Width: 170, Height: 38);
