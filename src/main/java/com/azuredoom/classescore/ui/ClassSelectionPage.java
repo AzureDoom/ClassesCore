@@ -730,9 +730,11 @@ public final class ClassSelectionPage {
             .ifPresent(label -> label.withText(state.previewName()));
 
         ctx.getById("preview-description", LabelBuilder.class)
-            .ifPresent(label -> label
-                .withText(UIUtil.safe(state.previewDescription()))
-                .withAnchor(size(238, UIUtil.previewDescriptionHeight(state.previewDescription()))));
+            .ifPresent(
+                label -> label
+                    .withText(UIUtil.safe(state.previewDescription()))
+                    .withAnchor(size(238, UIUtil.previewDescriptionHeight(state.previewDescription())))
+            );
 
         ctx.getById("status-label", LabelBuilder.class)
             .ifPresent(label -> label.withText(state.statusText()));
